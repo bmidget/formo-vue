@@ -58,6 +58,14 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'UI Libraries', link: '/nuxt-ui' },
       { text: 'Playground', link: '/playground' },
+      {
+        text: 'Formo',
+        items: [
+          { text: 'Formo Hub', link: 'https://bmidget.github.io/formo/' },
+          { text: 'formo-react', link: 'https://bmidget.github.io/formo-react/' },
+          { text: 'formo-react-native', link: 'https://bmidget.github.io/formo-react-native/' },
+        ],
+      },
     ],
 
     sidebar: [
@@ -83,6 +91,14 @@ export default defineConfig({
       {
         text: 'Interactive Playground',
         items: [{ text: 'All 17 Examples', link: '/playground' }],
+      },
+      {
+        text: 'Formo Ecosystem',
+        items: [
+          { text: 'Formo Hub', link: 'https://bmidget.github.io/formo/' },
+          { text: 'formo-react', link: 'https://bmidget.github.io/formo-react/' },
+          { text: 'formo-react-native', link: 'https://bmidget.github.io/formo-react-native/' },
+        ],
       },
     ],
 
