@@ -8,6 +8,13 @@ import { aliases } from '../../aliases.config.ts'
 const rootDir = fileURLToPath(new URL('../..', import.meta.url))
 const examplesDir = join(rootDir, 'playground/examples')
 
+const isDev = !process.argv.includes('build') && process.env.NODE_ENV !== 'production'
+const urls = {
+  hub: isDev ? 'http://formo.localhost:5170/' : 'https://bmidget.github.io/formo/',
+  react: isDev ? 'http://react.formo.localhost:5172/' : 'https://bmidget.github.io/formo-react/',
+  reactNative: isDev ? 'http://react-native.formo.localhost:5173/' : 'https://bmidget.github.io/formo-react-native/',
+}
+
 const VIRTUAL_ID = 'virtual:formo-demos'
 const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`
 
@@ -61,9 +68,9 @@ export default defineConfig({
       {
         text: 'Formo',
         items: [
-          { text: 'Formo Hub', link: 'https://bmidget.github.io/formo/' },
-          { text: 'formo-react', link: 'https://bmidget.github.io/formo-react/' },
-          { text: 'formo-react-native', link: 'https://bmidget.github.io/formo-react-native/' },
+          { text: 'Formo Hub', link: urls.hub },
+          { text: 'formo-react', link: urls.react },
+          { text: 'formo-react-native', link: urls.reactNative },
         ],
       },
     ],
@@ -95,9 +102,9 @@ export default defineConfig({
       {
         text: 'Formo Ecosystem',
         items: [
-          { text: 'Formo Hub', link: 'https://bmidget.github.io/formo/' },
-          { text: 'formo-react', link: 'https://bmidget.github.io/formo-react/' },
-          { text: 'formo-react-native', link: 'https://bmidget.github.io/formo-react-native/' },
+          { text: 'Formo Hub', link: urls.hub },
+          { text: 'formo-react', link: urls.react },
+          { text: 'formo-react-native', link: urls.reactNative },
         ],
       },
     ],
@@ -106,6 +113,12 @@ export default defineConfig({
   },
 
   vite: {
+    server: {
+      host: 'vue.formo.localhost',
+      port: 5171,
+      strictPort: true,
+      allowedHosts: true,
+    },
     plugins: [tailwindcss() as unknown as Plugin, formoDemoHighlighter()],
     resolve: {
       alias: aliases,
