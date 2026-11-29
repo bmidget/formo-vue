@@ -1,6 +1,6 @@
 {
   "name": "formo-vue",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Formo — forms as objects — rebuilt as Vue 3 components with VeeValidate validation and Tailwind styling.",
   "license": "Apache-2.0",
   "repository": {
