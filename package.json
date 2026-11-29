@@ -1,6 +1,6 @@
 {
   "name": "formo-vue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Formo — forms as objects — rebuilt as Vue 3 components with VeeValidate validation and Tailwind styling.",
   "license": "Apache-2.0",
   "repository": {
@@ -68,7 +68,8 @@
     "check:platforms": "bun scripts/check-platforms.ts",
     "check:pure": "bun scripts/check-pure.ts",
     "build:registry": "bun scripts/build-registry.ts",
-    "check:registry": "bun scripts/build-registry.ts --check"
+    "check:registry": "bun scripts/build-registry.ts --check",
+    "prepublishOnly": "bun run check && bun run build"
   },
   "peerDependencies": {
     "vee-validate": "^4.15.0",
