@@ -968,6 +968,8 @@ export interface FormoController<F = FormoFields> {
   load(values: Record<string, any>, validate?: boolean): void
   /** Values after applying each field's `filters` (what gets submitted) */
   getValues(): Record<string, any>
+  /** Return a nested object containing only fields whose current value differs from the baseline */
+  getDirty(): Record<string, unknown>
   /** Run field rules, group rules and callbacks. Resolves to whether the form passed */
   validate(): Promise<boolean>
   /** Validate a single field */

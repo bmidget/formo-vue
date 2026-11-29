@@ -160,3 +160,25 @@ function formatParam(value: unknown): string {
   if (typeof value === 'object') return ''
   return String(value)
 }
+
+const UNCHANGED = Symbol('unchanged')
+
+function diffDirtyNode(current: unknown, base: unknown): unknown {
+  if (deepEqual(current, base)) return UNCHANGED
+  if (isPlainObject(current) && isPlainObject(base)) {
+    const out: Record<string, unknown> = {}
+    const keys = new Set([...Object.keys(current), ...Object.keys(base)])
+    for (const key of keys) {
+      const diff = diffDirtyNode(current[key], base[key])
+      if (diff !== UNCHANGED) out[key] = diff
+    }
+    return Object.keys(out).length ? out : UNCHANGED
+  }
+  return deepClone(current)
+}
+
+/** Return a nested object containing only entries that differ from `base` */
+export function diffDirty(current: Record<string, any>, base: Record<string, any>): Record<string, unknown> {
+  const diff = diffDirtyNode(current, base)
+  return diff === UNCHANGED ? {} : (diff as Record<string, unknown>)
+}

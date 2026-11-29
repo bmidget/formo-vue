@@ -43,6 +43,6 @@ Define a form as a nested object (or with the `Formo` builder), wrap it in `useF
 
 ## Rendering with `useFormo()`
 
-`useFormo(definition, options?)` creates a reactive form controller (`form.values`, `form.errors`, `form.valid`, `form.dirty`, `form.submitting`, `form.submit()`, `form.reset()`, `form.setErrors()`).
+`useFormo(definition, options?)` creates a reactive form controller (`form.values`, `form.errors`, `form.valid`, `form.dirty`, `form.getDirty()`, `form.submitting`, `form.submit()`, `form.reset()`, `form.setErrors()`). Use `form.getDirty()` whenever you need a nested object of only the fields modified since `initialValues` / `reset()`.
 
 You can also pass a raw schema object or `Formo` builder directly to `<FormoForm :form="definition" />` when you don't need external access to `form.values` or `form.errors`.

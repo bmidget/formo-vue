@@ -213,4 +213,47 @@ describe('handles: form.fields', () => {
     await settle()
     expect(wrapper.findAll('[data-formo-path]').map((e) => e.attributes('data-formo-path'))).toEqual(['b', 'a'])
   })
+
+  it('form.getDirty() returns only fields differing from the baseline', async () => {
+    let controller!: FormoController
+    const Comp = defineComponent({
+      setup() {
+        const form = useFormo({
+          alias: 'profile',
+          fields: {
+            name: { val: 'Ada' },
+            email: { val: 'ada@example.com' },
+            address: { fields: { street: { val: '221B Baker St' }, city: { val: 'London' } } },
+          },
+        })
+        controller = form
+        return () => h(FormoForm, { form })
+      },
+    })
+    mount(Comp)
+    await settle()
+
+    expect(controller.dirty).toBe(false)
+    expect(controller.getDirty()).toEqual({})
+
+    controller.val('email', 'ada@lovelace.dev')
+    controller.val('address.city', 'Oxford')
+    await settle()
+    expect(controller.dirty).toBe(true)
+    expect(controller.getDirty()).toEqual({
+      email: 'ada@lovelace.dev',
+      address: { city: 'Oxford' },
+    })
+
+    controller.val('email', 'ada@example.com')
+    await settle()
+    expect(controller.getDirty()).toEqual({
+      address: { city: 'Oxford' },
+    })
+
+    controller.reset()
+    await settle()
+    expect(controller.dirty).toBe(false)
+    expect(controller.getDirty()).toEqual({})
+  })
 })

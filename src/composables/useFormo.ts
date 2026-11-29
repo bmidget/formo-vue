@@ -34,7 +34,7 @@ import type {
 } from '../types'
 import { normalize } from '../core/normalize'
 import { buildInitialValues, filterValues } from '../core/values'
-import { deepClone, deepEqual, deepMerge, getPath, humanize, interpolate, isPlainObject, joinPath, setPath, toSegments, unsetPath } from '../core/utils'
+import { deepClone, deepEqual, deepMerge, diffDirty, getPath, humanize, interpolate, isPlainObject, joinPath, setPath, toSegments, unsetPath } from '../core/utils'
 import { evaluateCondition, isActive } from '../core/conditions'
 import { isExcludedByRules, runRules } from '../core/rules'
 import { sendRequest } from '../http/request'
@@ -578,6 +578,10 @@ export function useFormo<D extends FormoDefinition>(
         else if ((entry.valuePath ?? entry.path) === entry.path) unsetPath(values, entry.path)
       }
       return values
+    },
+
+    getDirty(): Record<string, unknown> {
+      return diffDirty(vee.values, (vee.meta.value.initialValues as Record<string, any> | undefined) ?? initialValues.value)
     },
 
     validate,
