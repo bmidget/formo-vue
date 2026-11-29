@@ -20,7 +20,8 @@
 
 @media (min-width: 960px) {
   .VPDoc:not(.has-sidebar) .container,
-  .VPDoc.has-sidebar .container {
+  .VPDoc.has-sidebar .container,
+  .VPHome .container {
     max-width: 1440px;
   }
 
@@ -45,7 +46,8 @@ html.formo-wide .VPDoc .aside {
 @media (min-width: 960px) {
   html.formo-wide .VPDoc .container,
   html.formo-wide .VPDoc .content,
-  html.formo-wide .VPDoc .content-container {
+  html.formo-wide .VPDoc .content-container,
+  html.formo-wide .VPHome .container {
     max-width: none !important;
   }
 }
