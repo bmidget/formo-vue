@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { examples, sourceOf } from './examples'
+import { suppressAutofill } from './disableAutofill'
 import PostBody from './components/PostBody.vue'
 
 const currentId = ref(location.hash.slice(1) || examples[0].id)
@@ -14,9 +15,16 @@ const views: Array<{ id: View; label: string }> = [
 const navOpen = ref(false)
 const preview = ref<HTMLElement>()
 
+let stopAutofill: (() => void) | undefined
 const onHash = () => (currentId.value = location.hash.slice(1) || examples[0].id)
-onMounted(() => window.addEventListener('hashchange', onHash))
-onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
+onMounted(() => {
+  window.addEventListener('hashchange', onHash)
+  if (preview.value) stopAutofill = suppressAutofill(preview.value)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', onHash)
+  stopAutofill?.()
+})
 
 const current = computed(() => examples.find((e) => e.id === currentId.value) ?? examples[0])
 const sections = computed(() => {

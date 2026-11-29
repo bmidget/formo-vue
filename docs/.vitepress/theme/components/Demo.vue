@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { demos } from 'virtual:formo-demos'
 import { examples } from '../../../../playground/examples'
+import { AUTOFILL_ATTRS, suppressAutofill } from '../../../../playground/disableAutofill'
 import PostBody from '../../../../playground/components/PostBody.vue'
 
 const props = defineProps<{
@@ -44,6 +45,7 @@ const TEXT = 'text-slate-800 dark:text-slate-100'
 
 function formatAttrs(el: Element, highlight: boolean) {
   return [...el.attributes]
+    .filter((a) => !AUTOFILL_ATTRS.has(a.name))
     .map((a) => {
       if (!highlight) return a.value === '' ? a.name : `${a.name}="${escapeHtml(a.value)}"`
       if (a.value === '') return span(ATTR, a.name)
@@ -109,6 +111,12 @@ watch(tab, async (next) => {
     readMarkup()
   }
 })
+
+let stopAutofill: (() => void) | undefined
+onMounted(() => {
+  if (previewRef.value) stopAutofill = suppressAutofill(previewRef.value)
+})
+onBeforeUnmount(() => stopAutofill?.())
 
 const copied = ref(false)
 async function copySource() {
