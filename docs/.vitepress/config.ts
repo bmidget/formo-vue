@@ -68,9 +68,9 @@ export default defineConfig({
       {
         text: 'Formo',
         items: [
-          { text: 'Formo Hub', link: urls.hub },
-          { text: 'formo-react', link: urls.react },
-          { text: 'formo-react-native', link: urls.reactNative },
+          { text: 'Formo Hub', link: urls.hub, target: '_self' },
+          { text: 'formo-react', link: urls.react, target: '_self' },
+          { text: 'formo-react-native', link: urls.reactNative, target: '_self' },
         ],
       },
     ],
@@ -102,9 +102,9 @@ export default defineConfig({
       {
         text: 'Formo Ecosystem',
         items: [
-          { text: 'Formo Hub', link: urls.hub },
-          { text: 'formo-react', link: urls.react },
-          { text: 'formo-react-native', link: urls.reactNative },
+          { text: 'Formo Hub', link: urls.hub, target: '_self' },
+          { text: 'formo-react', link: urls.react, target: '_self' },
+          { text: 'formo-react-native', link: urls.reactNative, target: '_self' },
         ],
       },
     ],
